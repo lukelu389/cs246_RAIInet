@@ -144,18 +144,18 @@ void Download::apply(GameAccess &g, vector<string> args) {
 void Scan::apply(GameAccess &g, vector<string> args) {
     if (g.currentPlayer() == 1) {
         // determine the link owner
-        if (args.at(0)[0] - 'A' >= 0 && args.at(0)[0] - 'A' < 4) {
+        if (args.at(0)[0] - 'A' >= 0 && args.at(0)[0] - 'A' <= 'H' - 'A') {
             g.player2.link(args.at(0)[0]).reveal();
         }
     } else {
-        if (args.at(0)[0] - 'a' >= 0 && args.at(0)[0] - 'a' < 4) {
+        if (args.at(0)[0] - 'a' >= 0 && args.at(0)[0] - 'a' <= 'h' - 'a') {
             g.player1.link(args.at(0)[0]).reveal();
         }
     }
 }
 
 void Polarize::apply(GameAccess &g, vector<string> args) {
-    if (args.at(0)[0] - 'A' >= 0 && args.at(0)[0] - 'A' < 4) {
+    if (args.at(0)[0] - 'A' >= 0 && args.at(0)[0] - 'A' < <= 'H' - 'A') {
         g.player2.link(args.at(0)[0]).polarize();
     } else {
         g.player1.link(args.at(0)[0]).polarize();
