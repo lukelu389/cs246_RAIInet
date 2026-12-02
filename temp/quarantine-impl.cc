@@ -1,8 +1,7 @@
-module Quarantine;
+module quarantine;
 import <string>;
 import <vector>;
-import Link;
-import Player;
+import link;
 
 bool Quarantine::apply(GameAccess &g, const std::vector<std::string> &args) {
 
@@ -12,12 +11,12 @@ bool Quarantine::apply(GameAccess &g, const std::vector<std::string> &args) {
     char id = args[0][0];
 
     // has to be one of the opponents links
-    Player &opp = g.opponent();
-    if (Link::ownerOfId(id) != opp.id()) {
+    int owner = Link::ownerOfId(id);
+    if(owner==0 || owner ==g.currentPlayer()){
         return false;
     }
 
-    Link &target = opp.link(id);
+    Link &target = owner == 1?g.player1().link(id):g.player2().link(id);
     if (target.isDownloaded()) {
         return false;
     }

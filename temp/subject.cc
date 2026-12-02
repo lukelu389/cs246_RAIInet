@@ -13,7 +13,7 @@ export class Subject{
         void attach(Observer *o);
         void detach(Observer *o);
         void notifyObservers();
-        virtual ~SUbject()=0;
+        virtual ~Subject()=0;
 };
 
 Subject::~Subject() {}

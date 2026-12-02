@@ -7,7 +7,7 @@ export module graphicsdisplay;
 import <memory>;
 import <string>;
 import <vector>;
-import displayl
+import display;
 import xwindow;
 import cell;
 import core;
@@ -19,7 +19,7 @@ export class GraphicsDisplay: public Display{
     bool drawnOnce = false;
     void drawCell(int r, int c, const Cell &cell);
     void drawHeader(const Player &p, int top);
-    std::string headerKey(const Player *p) const;
+    std::string headerKey(const Player &p) const;
 
     public:
         GraphicsDisplay(const GameAccess &game, int viewer);
@@ -29,4 +29,4 @@ export class GraphicsDisplay: public Display{
         void notify() override;
 };
 
-GraphicsDisplay::~GraphicsDisplay();
+GraphicsDisplay::~GraphicsDisplay(){}

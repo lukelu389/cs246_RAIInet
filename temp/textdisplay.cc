@@ -14,7 +14,7 @@ export class TextDisplay: public Display{
     public:
         TextDisplay(const GameAccess &game, std::ostream &out, int viewer);
         ~TextDisplay();
-        void notify();
+        void notify() override;
 };
 
 TextDisplay::~TextDisplay(){}

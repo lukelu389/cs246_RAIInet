@@ -13,7 +13,7 @@ import core;
 
 export class Display: public Observer{
     protected:
-        const GameAcces &game;
+        const GameAccess &game;
         int viewer_;
     public:
         Display(const GameAccess &game, int viewer);
@@ -22,7 +22,7 @@ export class Display: public Observer{
         int viewer() const;
 };
 
-Display;;~Display();
+Display;;~Display(){}
 
 export std::string linkLabel(const Link &l, int viewer);
 

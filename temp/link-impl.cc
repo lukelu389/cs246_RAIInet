@@ -1,10 +1,10 @@
-module Link;
+module link;
 
-static bool validViewer(int viewer) {
+bool validViewer(int viewer) {
     return viewer >= 1 && viewer <= 2;
 }
 
-Link::Link(char id, int owner, LinkType type, int strength) : theId{id}, theOwner{owner}, theType{type}, theStrength{strength}, typeKnown{false, false, false}, strengthKnown{false, false, false} {}
+Link::Link(char id, int owner, char type, int strength) : theId{id}, theOwner{owner}, theType{type}, theStrength{strength}, typeKnown{false, false, false}, strengthKnown{false, false, false} {}
 
 char Link::id() const {
     return theId;
@@ -14,7 +14,7 @@ int Link::owner() const {
     return theOwner;
 }
 
-LinkType Link::type() const {
+char Link::type() const {
     return theType;
 }
 
@@ -71,11 +71,11 @@ void Link::revealTypeTo(int viewer) {
 
 void Link::polarize() {
 
-    if (theType == LinkType::Data) {
-        theType = LinkType::Virus;
+    if (theType == 'D') {
+        theType = 'V';
     }
     else {
-        theType = LinkType::Data;
+        theType ='D';
     }
 }
 

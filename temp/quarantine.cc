@@ -1,9 +1,8 @@
-export module Quarantine;
+export module 1uarantine;
 
 import <string>;
 import <vector>;
-import Ability;
-import GameAccess;
+import core;
 
 // the opponents link cant move for their next 2 turns
 export class Quarantine : public Ability {

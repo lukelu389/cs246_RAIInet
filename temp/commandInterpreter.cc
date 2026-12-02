@@ -16,6 +16,6 @@ using namespace std;
 export class CommandInterpreter {
     std::vector<std::string> names;
     public:
-        void addCommand(const std::strubg &name);
+        void addCommand(const std::string &name);
         bool parse(const std::string &line, std::string &cmd, std::vector<std::string> &args) const;
 };

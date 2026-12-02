@@ -3,6 +3,7 @@ import <iostream>;
 import link;
 import cell;
 import display;
+import board;
 import core;
 
 TextDisplay::TextDisplay(const GameAccess &game, std::ostream &out, int viewer): Display{game, viewer}, out{out}{}
@@ -23,8 +24,8 @@ void TextDisplay::notify() {
   const Board &b = game.board();
   printPlayer(game.player(1));
   out << "========" << std::endl;
-  for(int r = 0; r < b.rows(); ++r){
-    for(int c = 0; c < b.cols(); ++c){out<<cellSymbol(b.cellAt(r, c));}
+  for(int r = 0; r < Board::size; ++r){
+    for(int c = 0; c < Board::size; ++c){out<<cellSymbol(b.cellAt(r, c));}
     out<<std::endl;
   }
   out<<"========"<<std::endl;

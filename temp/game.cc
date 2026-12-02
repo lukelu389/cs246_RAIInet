@@ -10,20 +10,22 @@ import <memory>;
 import <string>;
 import <utility>;
 import <vector>;
+import board;
+import player;
 import core;
 import commandinterpreter;
 import display;
 import textdisplay;
-import graphicdisplay;
+import graphicsdisplay;
 
 export struct GameConfig{
     std::string abilities1 = "LFDSP", abilities2 = "LFDSP";
     std::vector<std::pair<char, int>> links1, links2;
     bool graphics = false;
-}
+};
 
 export class Game: publc GameAccess{
-    AbilityFactory factory;
+    StandardAbilityFactory factory;
     Board board_;
     std::vector<std::unique_ptr<Player>> players;
     CommandInterpreter commands;
@@ -46,20 +48,21 @@ export class Game: publc GameAccess{
     public:
         Game(const GameConfig &cfg, std::ostream &out);
         ~Game();
+        void run(std::istream &in);
         void runLine(const std::string &line);
         void moveLink(char id, const std::string &dir);
         void useAbility(int n, const std::vector<std::string> &args);
         void listAbilities() const;
         void switchTurn();
         int winner() const;
-        int currentPlayer () const;
+        int currentPlayer () const override;
         
         //GameAccess
         Board &board() override;
-        Player &player1 override;
-        Player &player2 override;
+        Player &player1() override;
+        Player &player2() override;
         const Board &board() const override;
-        const Player &player() const override;
+        const Player &player(int id) const override;
 };
 
 Game::~Game(){for (Display *d:displays) board_.detach(d);}

@@ -1,11 +1,10 @@
-module Swap;
+module exchange;
 import <string>;
 import <vector>;
-import Board;
-import Link;
-import Player;
+import board;
+import link
 
-bool Swap::apply(GameAccess &g, const std::vector<std::string> &args) {
+bool Exchange::apply(GameAccess &g, const std::vector<std::string> &args) {
 
     if (args.size() != 2 || args[0].size() != 1 || args[1].size() != 1) {
         return false;
@@ -19,31 +18,31 @@ bool Swap::apply(GameAccess &g, const std::vector<std::string> &args) {
         return false;
     }
 
-    if (Link::ownerOfId(id1) != me.id() || Link::ownerOfId(id2) != me.id()) {
+    if (Link::ownerOfId(id1) != g.currentPlayer() || Link::ownerOfId(id) != g.currentPlayer()) {
         return false;
     }
 
-    Link &a = me.link(id1);
-    Link &b = me.link(id2);
+    Link &a = g.currentPlayer ==1? g.player1().link(id1):g.player2().link(id1);
+    Link &b = g.currentPlayer ==1? g.player1().link(id2):g.player2().link(id2);
     MoveResult res = g.board().swap(a, b);
 
-    if (res.outcome == Outcome::Illegal) {
+    if (res.outcome == MoveResult::Illegal) {
         return false;
     }
 
     // a firewall can download a virus after the swap
-    for (const Download &d : res.downloads) {
+    for (const DownloadEvent &d : res.downloads) {
         if (d.downloader == me.id()) {
-            me.download(*d.link);
+            g.player1().download(*d.link);
         }
         else {
-            g.opponent().download(*d.link);
+            g.player2().download(*d.link);
         }
     }
     
     return true;
 }
 
-std::string Swap::name() const {
-    return "Swap";
+std::string Exchange::name() const {
+    return "Exchange";
 }

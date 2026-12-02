@@ -1,12 +1,11 @@
-export module Link;
-import Types;
+export module link;
 
 // one data or virus piece, it does not know where it is on the board
 export class Link {
 
     char theId;
     int theOwner;
-    LinkType theType;
+    char theType; //'D' = data, 'V' = virus
     int theStrength;
     bool typeKnown[3];
     bool strengthKnown[3];
@@ -15,10 +14,10 @@ export class Link {
     bool downloaded = false;
 
     public:
-        Link(char id, int owner, LinkType type, int strength);
+        Link(char id, int owner, char type, int strength);
         char id() const;
         int owner() const;
-        LinkType type() const;
+        char type() const;
         int strength() const;
 
         // what each player is allowed to see

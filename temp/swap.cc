@@ -1,11 +1,11 @@
-export module Swap;
+export module swap;
 import <string>;
 import <vector>;
-import Ability;
-import GameAccess;
+import core;
+
 
 //swaps the positions of two of your own links
-export class Swap : public Ability {
+export class Exchange : public Ability {
 
     bool apply(GameAccess &g, const std::vector<std::string> &args) override;
 

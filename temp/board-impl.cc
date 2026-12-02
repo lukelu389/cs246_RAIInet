@@ -1,11 +1,10 @@
-module Board;
-import <optional>;
+module board;
+
 import <stdexcept>;
 import <string>;
-import <utility>;
 import <vector>;
 
-static MoveResult illegalMove(const std::string &why) {
+MoveResult illegalMove(const std::string &why) {
     MoveResult res;
     res.outcome = MoveResult::Illegal;
     res.reason = why;
@@ -50,15 +49,16 @@ const Cell &Board::cellAt(int r, int c) const {
 }
 
 //find which square a link is standing on
-std::optional<std::pair<int, int>> Board::locate(const Link &l) const {
+bool Board::locate(const Link &l, int &r, int &c) const {
 
     for (const Cell &cell : cells) {
-
         if (cell.link() == &l) {
-            return std::make_pair(cell.row(), cell.col());
+            r = cell.row();
+            c = cell.col();
+            return true;
         }
     }
-    return std::nullopt;
+    return false;
 }
 
 void Board::placeStart(Link &l) {
@@ -122,10 +122,8 @@ bool Board::placeFirewall(int r, int c, int owner) {
 
 void Board::removeLink(Link &l) {
 
-    auto pos = locate(l);
-    if (pos) {
-        cellAt(pos->first, pos->second).setLink(nullptr);
-    }
+    int r, c;
+    if(locate(l, r, c)){cellAt(r, c).setLink(nullptr);}
     l.markDownloaded();
 }
 
@@ -138,14 +136,14 @@ bool Board::hitFirewall(Link &l, const Cell &c) {
     }
 
     l.reveal();
-    if (l.type() == LinkType::Virus) {
+    if (l.type() == "V") {
         removeLink(l);
         return true;
     }
     return false;
 }
 
-MoveResult Board::move(Link &l, Direction d) {
+MoveResult Board::move(Link &l, const std::string &dir) {
 
     if (l.isDownloaded()) {
         return illegalMove("that link was already downloaded");
@@ -153,29 +151,31 @@ MoveResult Board::move(Link &l, Direction d) {
     if (l.isFrozen()) {
         return illegalMove("that link is quarantined and cannot move");
     }
-    auto pos = locate(l);
-    if (!pos) {
+    int row, col;
+    if (!locate(l, row, col)) {
         return illegalMove("that link is not on the board");
     }
 
     int dr = 0;
     int dc = 0;
-    if (d == Direction::Up) {
+    if (d == "up") {
         dr = -1;
     }
-    else if (d == Direction::Down) {
+    else if (d == "down") {
         dr = 1;
     }
-    else if (d == Direction::Left) {
+    else if (d == "left") {
         dc = -1;
     }
-    else {
+    else if (d == "right"){
         dc = 1;
+    }else{
+        return illegalMove("unknown direction")
     }
 
     // boosted links move 2 squares
-    int r = pos->first + dr * l.stepSize();
-    int c = pos->second + dc * l.stepSize();
+    int r = row + dr * l.stepSize();
+    int c = col + dc * l.stepSize();
     int owner = l.owner();
 
     MoveResult res;
@@ -188,7 +188,7 @@ MoveResult Board::move(Link &l, Direction d) {
     if (farEdge) {
         removeLink(l);
         res.downloads.push_back({&l, owner});
-        res.outcome = Outcome::Downloaded;
+        res.outcome = MoveResult::Downloaded;
         return res;
     }
 
@@ -196,7 +196,7 @@ MoveResult Board::move(Link &l, Direction d) {
         return illegalMove("cannot move off your own edge");
     }
 
-    Cell &from = cellAt(pos->first, pos->second);
+    Cell &from = cellAt(row, col);
     Cell &to = cellAt(r, c);
 
     if (to.isServerPort() && to.portOwner() == owner) {
@@ -210,14 +210,14 @@ MoveResult Board::move(Link &l, Direction d) {
     if (to.isServerPort()) {
         removeLink(l);
         res.downloads.push_back({&l, to.portOwner()});
-        res.outcome = Outcome::Downloaded;
+        res.outcome = MoveResult::Downloaded;
         return res;
     }
 
     // firewall happens before any battle
     if (hitFirewall(l, to)) {
         res.downloads.push_back({&l, owner});
-        res.outcome = Outcome::Downloaded;
+        res.outcome = MoveResult::Downloaded;
         return res;
     }
 
@@ -236,14 +236,14 @@ MoveResult Board::move(Link &l, Direction d) {
         res.downloads.push_back({&loser, winner.owner()});
         res.winner = &winner;
         res.loser = &loser;
-        res.outcome = Outcome::Battle;
+        rres.outcome = MoveResult::Battle;
         return res;
     }
 
     // normal move
     from.setLink(nullptr);
     to.setLink(&l);
-    res.outcome = Outcome::Moved;
+    res.outcome = MoveResult::Moved;
     return res;
 }
 
@@ -256,14 +256,13 @@ MoveResult Board::swap(Link &a, Link &b) {
         return illegalMove("a downloaded link cannot be swapped");
     }
 
-    auto pa = locate(a);
-    auto pb = locate(b);
-    if (!pa || !pb) {
+    int ar, ac, br, bc;
+    if(!locate(a, ar, ac) || !locate(b, br, bc)){
         return illegalMove("both links must be on the board");
     }
 
-    Cell &ca = cellAt(pa->first, pa->second);
-    Cell &cb = cellAt(pb->first, pb->second);
+    Cell &ca = cellAt(ar, ac);
+    Cell &cb = cellAt(br, bc);
     if (ca.isServerPort() || cb.isServerPort()) {
         return illegalMove("cannot swap onto a server port");
     }
@@ -281,10 +280,10 @@ MoveResult Board::swap(Link &a, Link &b) {
     }
 
     if (res.downloads.empty()) {
-        res.outcome = Outcome::Moved;
+        res.outcome = MoveResult::Moved;
     }
     else {
-        res.outcome = Outcome::Downloaded;
+        res.outcome = MoveResult::Downloaded;
     }
     return res;
 }
