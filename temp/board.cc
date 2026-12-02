@@ -6,7 +6,7 @@ import link;
 import subject;
 
 // a link that got downloaded and the player who gets it
-export struct DownloadEvemt {
+export struct DownloadEvent {
     Link *link;
     int downloader;
 };

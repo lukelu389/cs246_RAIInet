@@ -14,16 +14,16 @@ import core;
 const int CellSize = 50;
 const int PanelHeight = 100;
 const int Width = 400;
-const int Height = PanelHeight + 8 * Cellsize + PanelHeight;
+const int Height = PanelHeight + 8 * CellSize + PanelHeight;
 
 int labelColour(const std::string &label){
     if(label[0] == 'D') return Xwindow::Green;
-    if(label[1] == 'V') return Xwindow::Red;
+    if(label[0] == 'V') return Xwindow::Red;
     return Xwindow::Black;
 }
 
 int squareColour(const Cell &cell, int viewer){
-    if(cell.link()) return labelColour(linkLable(*cell.link(), viewer));
+    if(cell.link()) return labelColour(linkLabel(*cell.link(), viewer));
     if(cell.firewallOwner() != 0) return Xwindow::Gold;
     if(cell.isServerPort()) return Xwindow::Blue;
     return Xwindow::LightGray;
@@ -72,11 +72,11 @@ void GraphicsDisplay::drawHeader(const Player &p, int top){
 }
 
 void GraphicsDisplay::drawCell(int r, int c, const Cell &cell){
-    int x = c * Cellsize;
+    int x = c * CellSize;
     int y = PanelHeight +r* CellSize;
     win->fillRectangle(x, y, CellSize, CellSize, Xwindow::White);
-    win->fillRectangle(x+1, y+1, CellSize-2, CellSize-2; squareColour(cell, viewer_));
-    char symbol(cell);
+    win->fillRectangle(x+1, y+1, CellSize-2, CellSize-2, squareColour(cell, viewer_));
+    char symbol = cellSymbol(cell);
     if(symbol != '.'){
         std::string text;
         text += symbol;
@@ -103,13 +103,13 @@ void GraphicsDisplay::notify(){
         }
     }
 
-    for(int r = 0; r<Broad::size; ++r){
-        for(int c = 0; c<Broad::size; ++c){
+    for(int r = 0; r<Board::size; ++r){
+        for(int c = 0; c<Board::size; ++c){
             const Cell &cell = b.cellAt(r, c);
             std::string key = squareKey(cell, viewer_);
-            if(key != cellCache[r*Broad::size+c]){
+            if(key != cellCache[r*Board::size+c]){
                 drawCell(r, c, cell);
-                cellCache[r*Broad::size+c] = key;
+                cellCache[r*Board::size+c] = key;
             }
         }
     }

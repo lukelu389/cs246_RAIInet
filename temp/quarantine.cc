@@ -1,4 +1,4 @@
-export module 1uarantine;
+export module quarantine;
 
 import <string>;
 import <vector>;

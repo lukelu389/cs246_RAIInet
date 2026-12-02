@@ -24,7 +24,7 @@ export struct GameConfig{
     bool graphics = false;
 };
 
-export class Game: publc GameAccess{
+export class Game: public GameAccess{
     StandardAbilityFactory factory;
     Board board_;
     std::vector<std::unique_ptr<Player>> players;
@@ -40,7 +40,7 @@ export class Game: publc GameAccess{
     int sequenceDepth = 0;
 
     void registerCommands();
-    void runCommand(const std::string &cmd, cosnt std::vector<std::string> &args);
+    void runCommand(const std::string &cmd, const std::vector<std::string> &args);
     void checkWinner();
     void refresh();
     bool finished() const;

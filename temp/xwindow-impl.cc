@@ -35,7 +35,7 @@ Xwindow::Xwindow(int width, int height): impl{std::make_unique<Impl>()}, width_{
 
   // Set up colours.
   Colormap cmap;
-  const char *names[NumColours]={"white", "black", "red", "frost green", "blue", "lignt gray", "dim gray", "gold", "saddle brown"};
+  const char *names[NumColours]={"white", "black", "red", "forest green", "blue", "light gray", "dim gray", "gold", "saddle brown"};
 
   cmap=DefaultColormap(impl->d,DefaultScreen(impl->d));
   for(int i=0; i < NumColours; ++i) {
@@ -66,15 +66,15 @@ int Xwindow::width()const {return width_;}
 int Xwindow::height()const {return height_;}
 
 void Xwindow::fillRectangle(int x, int y, int width, int height, int colour) {
-    XSetForeground(impl->d, impl->gc, implc->colours[colour].pixel);
+    XSetForeground(impl->d, impl->gc, impl->colours[colour].pixel);
     XFillRectangle(impl->d, impl->w, impl->gc, x, y, width, height);
-    XSetForeground(impl->d, impl->gc, implc->colours[Black].pixel);
+    XSetForeground(impl->d, impl->gc, impl->colours[Black].pixel);
 }
 
-void Xwindow::drawString(int x, int y, string &msg, int colour) {
-    XSetForeground(impl->d, impl->gc, implc->colours[colour].pixel);
+void Xwindow::drawString(int x, int y, const string &msg, int colour) {
+    XSetForeground(impl->d, impl->gc, impl->colours[colour].pixel);
     XDrawString(impl->d, impl->w, impl->gc,  x, y, msg.c_str(), msg.length());
-    XSetForeground(impl->d, impl->gc, implc->colours[Black].pixel);
+    XSetForeground(impl->d, impl->gc, impl->colours[Black].pixel);
 }
 
 void Xwindow::flush(){XFlush(impl->d);}

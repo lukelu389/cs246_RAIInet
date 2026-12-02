@@ -136,7 +136,7 @@ bool Board::hitFirewall(Link &l, const Cell &c) {
     }
 
     l.reveal();
-    if (l.type() == "V") {
+    if (l.type() == 'V') {
         removeLink(l);
         return true;
     }
@@ -158,19 +158,19 @@ MoveResult Board::move(Link &l, const std::string &dir) {
 
     int dr = 0;
     int dc = 0;
-    if (d == "up") {
+    if (dir == "up") {
         dr = -1;
     }
-    else if (d == "down") {
+    else if (dir == "down") {
         dr = 1;
     }
-    else if (d == "left") {
+    else if (dir == "left") {
         dc = -1;
     }
-    else if (d == "right"){
+    else if (dir == "right"){
         dc = 1;
     }else{
-        return illegalMove("unknown direction")
+        return illegalMove("unknown direction");
     }
 
     // boosted links move 2 squares
@@ -236,7 +236,7 @@ MoveResult Board::move(Link &l, const std::string &dir) {
         res.downloads.push_back({&loser, winner.owner()});
         res.winner = &winner;
         res.loser = &loser;
-        rres.outcome = MoveResult::Battle;
+        res.outcome = MoveResult::Battle;
         return res;
     }
 

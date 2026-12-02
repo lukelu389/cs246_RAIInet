@@ -4,6 +4,7 @@
 // helpers both displays use, so the "what can this viewer see" rule lives once.
 //===========================================
 
+
 export module display;
 import <string>;
 import observer;
@@ -22,10 +23,11 @@ export class Display: public Observer{
         int viewer() const;
 };
 
-Display;;~Display(){}
+Display::~Display(){}
 
 export std::string linkLabel(const Link &l, int viewer);
 
 export char cellSymbol(const Cell &c);
 
 export std::string downloadLine(const Player &p);
+
