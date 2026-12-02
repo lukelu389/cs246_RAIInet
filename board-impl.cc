@@ -7,7 +7,7 @@ import <vector>;
 
 static MoveResult illegalMove(const std::string &why) {
     MoveResult res;
-    res.outcome = Outcome::Illegal;
+    res.outcome = MoveResult::Illegal;
     res.reason = why;
     return res;
 }
