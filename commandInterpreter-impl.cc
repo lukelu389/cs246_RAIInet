@@ -7,33 +7,30 @@ module commandinterpreter;
 
 import <iostream>;
 import <sstream>;
-import <map>;
 import <vector>;
 
 using namespace std;
 
 // argument should be a whole line of user input
-bool CommandInterpreter::execute(string line) {
-    sstream ss{line};
-    string command_word;
-    string arg;
-    vector<string> args;
-    ss >> command_word;
-    while (ss >> arg) {
-        args.push_back(arg);
+void CommandInterpreter::addCommand(const string &name) {
+    names.emplace_back(name);
+}
+
+// line is a whole line of user input
+bool CommandInterpreter::parse(const string &line, string &cmd, vector<string> &args) const {
+    istringstream iss{line};
+    string word;
+    if (!(iss >> word)) return false;  // blank line
+    bool known = false;
+    for (auto &n : names) {
+        if (n == word) known = true;
     }
-    try {
-        commands.at(command_word)(args);
-    } catch (out_of_range &oore) {
-        // default error message
-        cout << "Invalid command. " << oore.what() << endl;
-        return false;
+    if (!known) return false;  // Game prints "Unknown command: ..."
+    cmd = word;
+    args.clear();
+    while (iss >> word) {
+        args.emplace_back(word);
     }
     return true;
 }
 
-void CommandInterpreter::addCommand(string name, void(*h)(vector<string>)) {
-    commands.insert({name, h});
-}
-
-CommandInterpreter::~CommandInterpreter() {}
