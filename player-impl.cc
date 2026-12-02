@@ -29,21 +29,25 @@ void AbilityFactory::add(char letter, unique_ptr<Ability> maker) {
 Player::Player(int id, AbilityFactory &factory, string ability_names = "LFDSP") : 
     ID{id}, data_downloaded{0}, virus_downloaded{0}{
         fstream fs;
+        char link_name;
         if (ID == 1) {
             fs = "link_placement_p1.txt";
+            link_name = 'a';
         } else {
             fs = "link_placement_p2.txt";
+            link_name = 'A';
         }
         // Links setup
         Link::LinkType t;
+        int count = 0;
         while (fs >> name) {
             if (name.at(0) == 'V') {
                 t = Link::LinkType::Virus;
             } else {
                 t = Link::LinkType::Data;
-            }
-            // depends on Link CTOR, assume its arguments: type, strength, owner 
-            links.push_back(make_unique<Link>(t, stoi(name.at(1)), ID));
+            } 
+            links.push_back(make_unique<Link>(link_name + count, ID, t, stoi(name.at(1))));
+            count++;
         }
         // Abilities setup
         for (char n : ability_names) {
