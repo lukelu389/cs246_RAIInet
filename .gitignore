@@ -1,0 +1,6 @@
+gcm.cache/
+*.o
+raiinet
+*.dSYM/
+.DS_Store
+tests
