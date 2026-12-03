@@ -1,7 +1,6 @@
 module;
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
-#include <unistd.h>
 module xwindow;
 import <iostream>;
 import <cstdlib>;
@@ -54,7 +53,10 @@ Xwindow::Xwindow(int width, int height): impl{std::make_unique<Impl>()}, width_{
 
   XSynchronize(impl->d, True);
 
-  usleep(1000);
+  // Anything drawn before the window is on screen is lost, so wait until it is.
+  XEvent event;
+  XNextEvent(impl->d, &event);
+  while(event.type != Expose) XNextEvent(impl->d, &event);
 }
 
 Xwindow::~Xwindow() {

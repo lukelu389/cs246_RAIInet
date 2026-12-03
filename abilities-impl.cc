@@ -5,8 +5,6 @@
 // wrong; Ability::use() in player-impl.cc does the "used once" check.
 // ==================================================
 
-=================================================
-
 module player;
 
 import <memory>;
